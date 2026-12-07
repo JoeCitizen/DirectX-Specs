@@ -25,6 +25,7 @@ Make sure that you visit the [DirectX Landing Page](https://devblogs.microsoft.c
     * [Raytracing](d3d/Raytracing.md)
     * [Raytracing2](d3d/Raytracing2.md) 
     * [R9G9B9E5_SHAREDEXP RTV and UAV support](d3d/D3D12R9G9B9E5Format.md)
+    * [Rectangle Lists (proposal)](d3d/D3D12RectangleLists.md)
     * [Sampler Feedback](d3d/SamplerFeedback.md)
     * [Tiled Resources Tier 4](d3d/D3D12TiledResourceTier4.md)
     * [UAV of Depth Buffer](d3d/D3D12UAVofDepthBuffer.md)
