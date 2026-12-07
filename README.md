@@ -24,6 +24,7 @@ Make sure that you visit the [DirectX Landing Page](https://devblogs.microsoft.c
     * [Rasterizer Ordered Views](d3d/RasterOrderViews.md)
     * [Raytracing](d3d/Raytracing.md)
     * [Raytracing2](d3d/Raytracing2.md) 
+    * [Batched Raytracing Acceleration Structure Builds](d3d/D3D12BatchedRaytracingAccelerationStructureBuilds.md) (draft)
     * [R9G9B9E5_SHAREDEXP RTV and UAV support](d3d/D3D12R9G9B9E5Format.md)
     * [Sampler Feedback](d3d/SamplerFeedback.md)
     * [Tiled Resources Tier 4](d3d/D3D12TiledResourceTier4.md)
