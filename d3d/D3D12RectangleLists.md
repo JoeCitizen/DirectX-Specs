@@ -1,6 +1,6 @@
 # D3D12 Rectangle Lists<!-- omit in toc -->
 
-Version 0.9 (draft for spec review)
+Version 0.91 (draft for spec review)
 
 This document proposes an optional D3D12 primitive topology, the rectangle list, in which three vertices describe one screen-aligned rectangle that is rasterized as a single primitive.
 
@@ -674,14 +674,15 @@ A GPU-based validation check for the [conditions for defined behavior](#conditio
 
 ## Reference Rasterizer (WARP)
 
-WARP reports `D3D12_RECT_LIST_TIER_1` and `RectListRasterizedAsSinglePrimitive = TRUE`. It implements rects directly:
+WARP reports `D3D12_RECT_LIST_TIER_1`. Its first implementation uses the [two-triangle emulation](#emulation-with-two-triangles) and reports `RectListRasterizedAsSinglePrimitive = FALSE`:
 
 1. Primitive assembly forms rects from three vertices, discards incomplete ones and applies strip cuts as for triangle lists.
-2. Setup computes the attribute plane equations from v0, v1 and v2, exactly as for a triangle, using the snapped positions.
-3. Coverage is the half-open box test in [Rasterization Rules interaction](#rasterization-rules-interaction). No clipping is done.
-4. Quads are formed over the whole box. Per-primitive values come from v0; `SV_PrimitiveID` counts rects; `SV_IsFrontFace` is `TRUE`.
+2. Each rect is split into the two triangles (v0, v1, v2) and (v0, v2, v3), where v3 = v0 + (v2 − v1) for interpolated values and v0's values are used for everything else. The triangles share the v0–v2 diagonal, so the top-left rule gives the box exactly. No clipping is done.
+3. Both triangles are rasterized as front-facing, whatever their winding. Per-primitive values come from v0, and both triangles carry the rect's `SV_PrimitiveID`.
 
-For a rect outside the [conditions for defined behavior](#conditions-for-defined-behavior), WARP rasterizes the bounding box of the three vertices, clipped to the viewport and scissor. That choice is not normative.
+This makes WARP the reference for the multisampling behavior defined for implementations that report `FALSE`. A later WARP may rasterize the box as one primitive, forming quads over the whole box as described in [Single-Primitive Rasterization](#single-primitive-rasterization), and report `TRUE`. Conformance tests don't compare against WARP: they compute the expected result from this spec, for both values of the property.
+
+For a rect outside the [conditions for defined behavior](#conditions-for-defined-behavior), WARP rasterizes the two triangles above, clipped to the viewport and scissor. That choice is not normative.
 
 ---
 
@@ -819,3 +820,4 @@ Each test runs on hardware and WARP, and is skipped when `RectListTier` is `NOT_
 | Version | Date | Description |
 |---------|------|-------------|
 | 0.9 | December 2026 | Initial draft for spec review. Canonical form is defined on exact clip-space values; `w` must be 1; the position bound is relative to the viewport; one viewport per rect; dynamic depth bias is excluded; the multisampling behavior of implementations that split rects is defined; the `CULL_MODE_NONE` rationale notes that rectangle primitives ignore the cull mode. |
+| 0.91 | December 2026 | WARP's first implementation uses the two-triangle emulation and reports `RectListRasterizedAsSinglePrimitive = FALSE`; single-primitive rasterization in WARP is a later step. |
